@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AL-QAED ARSENAL |  </title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
+
+        :root {
+            --p-red: #ff0000;
+            --d-red: #660000;
+            --black: #000000;
+            --glass: rgba(15, 15, 15, 0.9);
+        }
+
+        * { box-sizing: border-box; font-family: 'Cairo', sans-serif; transition: all 0.3s ease; }
+
+        body {
+            background-color: var(--black);
+            color: white;
+            margin: 0;
+            overflow-x: hidden;
+        }
+
+        /*    */
+        #particles-js {
+            position: fixed;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            background: radial-gradient(circle at center, #1a0000 0%, #000 100%);
+        }
+
+        .container { padding: 20px; max-width: 700px; margin: auto; position: relative; z-index: 1; }
+
+        /*   */
+        .header { text-align: center; padding: 50px 0 30px; }
+        .logo-text {
+            font-size: 3.5rem;
+            font-weight: 900;
+            background: linear-gradient(to bottom, #fff, var(--p-red));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            filter: drop-shadow(0 0 15px var(--d-red));
+            animation: pulseGlow 2s infinite alternate;
+            margin: 0;
+        }
+
+        @keyframes pulseGlow {
+            from { filter: drop-shadow(0 0 10px var(--d-red)); transform: scale(1); }
+            to { filter: drop-shadow(0 0 30px var(--p-red)); transform: scale(1.02); }
+        }
+
+        /*    */
+        .card {
+            background: var(--glass);
+            border: 1px solid rgba(255, 0, 0, 0.2);
+            border-radius: 25px;
+            padding: 25px;
+            margin-bottom: 30px;
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+        }
+
+        .card:hover { border-color: var(--p-red); transform: translateY(-5px); }
+
+        .card-title {
+            color: var(--p-red);
+            font-size: 1.4rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /*   */
+        input {
+            width: 100%;
+            padding: 15px;
+            background: #0a0a0a;
+            border: 1px solid #333;
+            border-radius: 12px;
+            color: white;
+            font-size: 1rem;
+            margin-bottom: 15px;
+        }
+        input:focus { border-color: var(--p-red); outline: none; box-shadow: 0 0 15px var(--d-red); }
+
+        .btn {
+            background: linear-gradient(45deg, var(--d-red), var(--p-red));
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 12px;
+            font-weight: 900;
+            cursor: pointer;
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 10px;
+            text-decoration: none;
+            text-transform: uppercase;
+        }
+        .btn:hover { letter-spacing: 2px; filter: brightness(1.2); }
+
+        /*    (Toast) */
+        #toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: var(--p-red);
+            color: white;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: bold;
+            box-shadow: 0 10px 30px rgba(255,0,0,0.4);
+            z-index: 1000;
+            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        /*    */
+        .share-fab {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 60px;
+            height: 60px;
+            background: white;
+            color: black;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            box-shadow: 0 0 20px white;
+            cursor: pointer;
+            z-index: 99;
+        }
+
+        /*   */
+        .social-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .social-link {
+            padding: 12px;
+            border-radius: 10px;
+            background: rgba(255,255,255,0.05);
+            text-align: center;
+            color: white;
+            text-decoration: none;
+            font-size: 0.9rem;
+            border: 1px solid #222;
+        }
+        .social-link:hover { background: var(--p-red); border-color: var(--p-red); }
+
+        .deco-item {
+            background: #111;
+            padding: 12px;
+            border-radius: 10px;
+            margin-bottom: 8px;
+            cursor: pointer;
+            text-align: center;
+            border-right: 4px solid var(--p-red);
+        }
+        .deco-item:active { transform: scale(0.95); }
+    </style>
+</head>
+<body>
+
+<div id="particles-js"></div>
+
+<div class="container">
+    <header class="header">
+        <h1 class="logo-text"> </h1>
+        <p style="color: #666;">ARSENAL ELITE EDITION V3</p>
+    </header>
+
+    <div class="card">
+        <div class="card-title"><i class="fas fa-cloud-download-alt"></i>   </div>
+        <input type="text" id="dlInput" placeholder="   ...">
+        <div class="social-row">
+            <button class="btn" onclick="notify('   MP3 ...')">MP3</button>
+            <button class="btn" onclick="notify('    4K...')">MP4</button>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title"><i class="fas fa-magic"></i>   </div>
+        <input type="text" id="decoInput" placeholder="   ..." oninput="generateDeco()">
+        <div id="decoResult"></div>
+        <button class="btn" id="moreDeco" style="display:none; margin-top:10px;" onclick="generateDeco()">   </button>
+    </div>
+
+    <div class="card">
+        <div class="card-title"><i class="fas fa-terminal"></i>  </div>
+        <button class="btn" onclick="checkMyIP()" style="background: #111; border: 1px solid var(--p-red);">  IP</button>
+        <p id="ipLabel" style="text-align:center; color: var(--p-red); min-height: 20px;"></p>
+        
+        <div style="margin-top:20px; border-top: 1px solid #222; padding-top:15px;">
+            <p style="font-size:0.9rem;">    (OCR):</p>
+            <input type="file" id="ocrInp" accept="image/*" style="padding:5px;">
+            <button class="btn" onclick="runOCR()"> </button>
+            <div id="ocrText" onclick="copyText(this.innerText)" style="margin-top:10px; font-size:0.8rem; background:#000; padding:10px; border-radius:10px; cursor:pointer;"></div>
+        </div>
+    </div>
+
+    <div class="card">
+        <div class="card-title"><i class="fas fa-crown"></i>   </div>
+        <a href="https://wa.me/201068727363" class="btn" style="background:#25d366;"><i class="fab fa-whatsapp"></i>  </a>
+        <div class="social-row">
+            <a href="https://chat.whatsapp.com/EOT0xIIrJecAd3Sy1vYdsp" class="social-link"> </a>
+            <a href="https://www.facebook.com/share/1CxoLmTqH7/" class="social-link"></a>
+            <a href="https://www.instagram.com/eslam.0l?igsh=MXh5ZG03bW41c2pjZw==" class="social-link"></a>
+            <a href="#" class="social-link">  (5M)</a>
+        </div>
+    </div>
+
+    <footer style="text-align:center; padding: 20px; font-weight:bold; color:#444;">
+           © 2026
+    </footer>
+</div>
+
+<div id="toast">   </div>
+
+<div class="share-fab" onclick="shareSite()">
+    <i class="fas fa-share-alt"></i>
+</div>
+
+<script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
+
+<script>
+    // 1.   (Particles Configuration)
+    particlesJS("particles-js", {
+        "particles": {
+            "number": { "value": 80 },
+            "color": { "value": "#ff0000" },
+            "shape": { "type": "circle" },
+            "opacity": { "value": 0.5 },
+            "size": { "value": 3 },
+            "line_linked": { "enable": true, "distance": 150, "color": "#660000", "opacity": 0.4, "width": 1 },
+            "move": { "enable": true, "speed": 2 }
+        },
+        "interactivity": {
+            "events": { "onhover": { "enable": true, "mode": "repulse" } }
+        }
+    });
+
+    // 2.  
+    function notify(msg) {
+        const t = document.getElementById('toast');
+        t.innerText = msg;
+        t.style.bottom = "30px";
+        setTimeout(() => { t.style.bottom = "-100px"; }, 3000);
+    }
+
+    // 3.   
+    const maps = {
+        'a': '', 'b': '', 'c': '¢', 'd': '', 'e': '',
+        'f': 'ƒ', 'g': '', 'h': '', 'i': '', 'j': ''
+    };
+
+    function generateDeco() {
+        const val = document.getElementById('decoInput').value;
+        const res = document.getElementById('decoResult');
+        const btn = document.getElementById('moreDeco');
+        if(!val) { res.innerHTML = ""; btn.style.display="none"; return; }
+        btn.style.display = "block";
+
+        for(let i=0; i<10; i++) {
+            let d = val.split('').map(c => {
+                let l = c.toLowerCase();
+                return maps[l] ? maps[l][Math.floor(Math.random()*maps[l].length)] : c;
+            }).join('');
+            
+            const div = document.createElement('div');
+            div.className = 'deco-item';
+            div.innerText = ` ${d} `;
+            div.onclick = () => {
+                navigator.clipboard.writeText(div.innerText);
+                notify("    ");
+            };
+            res.appendChild(div);
+        }
+    }
+
+    // 4.  IP
+    function checkMyIP() {
+        const lbl = document.getElementById('ipLabel');
+        lbl.innerText = "  ...";
+        fetch('https://api.ipify.org?format=json')
+            .then(r => r.json())
+            .then(d => { lbl.innerText = " : " + d.ip; notify("   "); });
+    }
+
+    // 5. OCR
+    function runOCR() {
+        const f = document.getElementById('ocrInp').files[0];
+        const out = document.getElementById('ocrText');
+        if(!f) return notify("    ");
+        out.innerText = "   ...";
+        Tesseract.recognize(f, 'ara+eng').then(({data:{text}}) => {
+            out.innerText = text;
+            notify("     ");
+        });
+    }
+
+    function copyText(txt) {
+        navigator.clipboard.writeText(txt);
+        notify("   ");
+    }
+
+    // 6.  
+    function shareSite() {
+        if (navigator.share) {
+            navigator.share({ title: ' ', url: window.location.href });
+        } else {
+            notify("    !");
+        }
+    }
+</script>
+</body>
+</html>
