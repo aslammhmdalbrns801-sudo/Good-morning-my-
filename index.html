@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>AL-QAED ARSENAL |  </title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <title>AL-QAED ARSENAL | ترسانة القائد</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
     <style>
         @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&display=swap');
 
@@ -12,19 +12,18 @@
             --p-red: #ff0000;
             --d-red: #660000;
             --black: #000000;
-            --glass: rgba(15, 15, 15, 0.9);
+            --glass: rgba(15, 15, 15, 0.95); /* زيادة الوضوح */
         }
 
         * { box-sizing: border-box; font-family: 'Cairo', sans-serif; transition: all 0.3s ease; }
 
         body {
             background-color: var(--black);
-            color: white;
+            color: #ffffff !important; /* إجبار اللون الأبيض */
             margin: 0;
             overflow-x: hidden;
         }
 
-        /*    */
         #particles-js {
             position: fixed;
             width: 100%;
@@ -35,137 +34,120 @@
 
         .container { padding: 20px; max-width: 700px; margin: auto; position: relative; z-index: 1; }
 
-        /*   */
-        .header { text-align: center; padding: 50px 0 30px; }
+        .header { text-align: center; padding: 40px 0 20px; }
+        
+        /* معالجة اختفاء العنوان */
         .logo-text {
-            font-size: 3.5rem;
+            font-size: 3.2rem;
             font-weight: 900;
-            background: linear-gradient(to bottom, #fff, var(--p-red));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            filter: drop-shadow(0 0 15px var(--d-red));
-            animation: pulseGlow 2s infinite alternate;
+            color: #ffffff !important; /* لون أساسي صريح */
+            display: block;
             margin: 0;
+            text-shadow: 0 0 15px var(--p-red);
+            animation: pulseGlow 2s infinite alternate;
         }
 
         @keyframes pulseGlow {
-            from { filter: drop-shadow(0 0 10px var(--d-red)); transform: scale(1); }
-            to { filter: drop-shadow(0 0 30px var(--p-red)); transform: scale(1.02); }
+            from { transform: scale(1); text-shadow: 0 0 10px var(--d-red); }
+            to { transform: scale(1.02); text-shadow: 0 0 25px var(--p-red); }
         }
 
-        /*    */
         .card {
             background: var(--glass);
-            border: 1px solid rgba(255, 0, 0, 0.2);
-            border-radius: 25px;
+            border: 1px solid rgba(255, 0, 0, 0.3);
+            border-radius: 20px;
             padding: 25px;
-            margin-bottom: 30px;
-            backdrop-filter: blur(15px);
-            box-shadow: 0 20px 50px rgba(0,0,0,0.5);
+            margin-bottom: 25px;
+            backdrop-filter: blur(10px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.7);
         }
 
-        .card:hover { border-color: var(--p-red); transform: translateY(-5px); }
-
         .card-title {
-            color: var(--p-red);
-            font-size: 1.4rem;
+            color: var(--p-red) !important;
+            font-size: 1.3rem;
             font-weight: 700;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
-        /*   */
+        /* تحسين وضوح الـ Placeholder داخل الحقول */
         input {
             width: 100%;
             padding: 15px;
-            background: #0a0a0a;
-            border: 1px solid #333;
-            border-radius: 12px;
-            color: white;
+            background: #000;
+            border: 1px solid #444;
+            border-radius: 10px;
+            color: #fff !important;
             font-size: 1rem;
             margin-bottom: 15px;
         }
-        input:focus { border-color: var(--p-red); outline: none; box-shadow: 0 0 15px var(--d-red); }
+        input::placeholder { color: #888 !important; }
 
         .btn {
             background: linear-gradient(45deg, var(--d-red), var(--p-red));
-            color: white;
+            color: #ffffff !important;
             border: none;
-            padding: 15px;
-            border-radius: 12px;
+            padding: 14px;
+            border-radius: 10px;
             font-weight: 900;
             cursor: pointer;
             width: 100%;
             display: flex;
             justify-content: center;
             align-items: center;
-            gap: 10px;
+            gap: 8px;
             text-decoration: none;
-            text-transform: uppercase;
-        }
-        .btn:hover { letter-spacing: 2px; filter: brightness(1.2); }
-
-        /*    (Toast) */
-        #toast {
-            position: fixed;
-            bottom: -100px;
-            left: 50%;
-            transform: translateX(-50%);
-            background: var(--p-red);
-            color: white;
-            padding: 12px 30px;
-            border-radius: 50px;
-            font-weight: bold;
-            box-shadow: 0 10px 30px rgba(255,0,0,0.4);
-            z-index: 1000;
-            transition: 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
         }
 
-        /*    */
-        .share-fab {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 60px;
-            height: 60px;
-            background: white;
-            color: black;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            box-shadow: 0 0 20px white;
-            cursor: pointer;
-            z-index: 99;
-        }
-
-        /*   */
-        .social-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 15px; }
+        .social-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+        
         .social-link {
             padding: 12px;
             border-radius: 10px;
             background: rgba(255,255,255,0.05);
             text-align: center;
-            color: white;
+            color: #fff !important;
             text-decoration: none;
-            font-size: 0.9rem;
-            border: 1px solid #222;
+            font-size: 0.85rem;
+            border: 1px solid #333;
         }
-        .social-link:hover { background: var(--p-red); border-color: var(--p-red); }
 
         .deco-item {
-            background: #111;
+            background: #0a0a0a;
             padding: 12px;
-            border-radius: 10px;
+            border-radius: 8px;
             margin-bottom: 8px;
             cursor: pointer;
             text-align: center;
             border-right: 4px solid var(--p-red);
+            color: #fff;
         }
-        .deco-item:active { transform: scale(0.95); }
+
+        #toast {
+            position: fixed;
+            bottom: -100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fff;
+            color: #000;
+            padding: 10px 25px;
+            border-radius: 30px;
+            font-weight: bold;
+            z-index: 9999;
+            transition: 0.5s;
+        }
+
+        .share-fab {
+            position: fixed; bottom: 25px; left: 25px; /* تم تغيير الموقع لتجنب التداخل */
+            width: 55px; height: 55px;
+            background: #fff; color: #000 !important;
+            border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.4rem; box-shadow: 0 0 15px #fff;
+            cursor: pointer; z-index: 100;
+        }
     </style>
 </head>
 <body>
@@ -174,82 +156,68 @@
 
 <div class="container">
     <header class="header">
-        <h1 class="logo-text"> </h1>
-        <p style="color: #666;">ARSENAL ELITE EDITION V3</p>
+        <h1 class="logo-text">مملكة القائد</h1>
+        <p style="color: #999;">ARSENAL ELITE EDITION V3</p>
     </header>
 
     <div class="card">
-        <div class="card-title"><i class="fas fa-cloud-download-alt"></i>   </div>
-        <input type="text" id="dlInput" placeholder="   ...">
+        <div class="card-title"><i class="fas fa-download"></i> مركز التحميل</div>
+        <input type="text" id="dlInput" placeholder="ضع الرابط هنا...">
         <div class="social-row">
-            <button class="btn" onclick="notify('   MP3 ...')">MP3</button>
-            <button class="btn" onclick="notify('    4K...')">MP4</button>
+            <button class="btn" onclick="notify('جاري التجهيز..')">MP3</button>
+            <button class="btn" onclick="notify('جاري التجهيز..')">MP4</button>
         </div>
     </div>
 
     <div class="card">
-        <div class="card-title"><i class="fas fa-magic"></i>   </div>
-        <input type="text" id="decoInput" placeholder="   ..." oninput="generateDeco()">
+        <div class="card-title"><i class="fas fa-magic"></i> زخرفة القائد</div>
+        <input type="text" id="decoInput" placeholder="اكتب اسمك هنا.." oninput="generateDeco()">
         <div id="decoResult"></div>
-        <button class="btn" id="moreDeco" style="display:none; margin-top:10px;" onclick="generateDeco()">   </button>
+        <button class="btn" id="moreDeco" style="display:none; margin-top:10px;" onclick="generateDeco()">المزيد ✨</button>
     </div>
 
     <div class="card">
-        <div class="card-title"><i class="fas fa-terminal"></i>  </div>
-        <button class="btn" onclick="checkMyIP()" style="background: #111; border: 1px solid var(--p-red);">  IP</button>
-        <p id="ipLabel" style="text-align:center; color: var(--p-red); min-height: 20px;"></p>
-        
-        <div style="margin-top:20px; border-top: 1px solid #222; padding-top:15px;">
-            <p style="font-size:0.9rem;">    (OCR):</p>
-            <input type="file" id="ocrInp" accept="image/*" style="padding:5px;">
-            <button class="btn" onclick="runOCR()"> </button>
-            <div id="ocrText" onclick="copyText(this.innerText)" style="margin-top:10px; font-size:0.8rem; background:#000; padding:10px; border-radius:10px; cursor:pointer;"></div>
-        </div>
+        <div class="card-title"><i class="fas fa-terminal"></i> الأدوات</div>
+        <button class="btn" onclick="checkMyIP()" style="background: #111; border: 1px solid var(--p-red);">فحص الـ IP</button>
+        <p id="ipLabel" style="text-align:center; color: var(--p-red); margin-top:10px;"></p>
     </div>
 
     <div class="card">
-        <div class="card-title"><i class="fas fa-crown"></i>   </div>
-        <a href="https://wa.me/201068727363" class="btn" style="background:#25d366;"><i class="fab fa-whatsapp"></i>  </a>
-        <div class="social-row">
-            <a href="https://chat.whatsapp.com/EOT0xIIrJecAd3Sy1vYdsp" class="social-link"> </a>
-            <a href="https://www.facebook.com/share/1CxoLmTqH7/" class="social-link"></a>
-            <a href="https://www.instagram.com/eslam.0l?igsh=MXh5ZG03bW41c2pjZw==" class="social-link"></a>
-            <a href="#" class="social-link">  (5M)</a>
+        <div class="card-title"><i class="fas fa-crown"></i> التواصل مع القائد</div>
+        <a href="https://wa.me/201068727363" class="btn" style="background:#25d366;"><i class="fab fa-whatsapp"></i> واتساب القائد</a>
+        <div class="social-row" style="margin-top:15px;">
+            <a href="https://chat.whatsapp.com/EOT0xIIrJecAd3Sy1vYdsp" class="social-link">جروب المملكة</a>
+            <a href="https://www.facebook.com/share/1CxoLmTqH7/" class="social-link">فيسبوك</a>
+            <a href="https://www.instagram.com/eslam.0l?igsh=MXh5ZG03bW41c2pjZw==" class="social-link">انستجرام</a>
+            <a href="#" class="social-link">تيك توك</a>
         </div>
     </div>
 
-    <footer style="text-align:center; padding: 20px; font-weight:bold; color:#444;">
-           � 2026
+    <footer style="text-align:center; padding: 20px; font-weight:bold; color:#555;">
+        مَحْفُوظٌ بِحُقُوقِ القائد © 2026
     </footer>
 </div>
 
-<div id="toast">   </div>
+<div id="toast">تم النسخ بنجاح 👑</div>
 
 <div class="share-fab" onclick="shareSite()">
     <i class="fas fa-share-alt"></i>
 </div>
 
 <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/tesseract.js@4/dist/tesseract.min.js"></script>
-
 <script>
-    // 1.   (Particles Configuration)
     particlesJS("particles-js", {
         "particles": {
-            "number": { "value": 80 },
+            "number": { "value": 60 },
             "color": { "value": "#ff0000" },
             "shape": { "type": "circle" },
             "opacity": { "value": 0.5 },
-            "size": { "value": 3 },
-            "line_linked": { "enable": true, "distance": 150, "color": "#660000", "opacity": 0.4, "width": 1 },
-            "move": { "enable": true, "speed": 2 }
-        },
-        "interactivity": {
-            "events": { "onhover": { "enable": true, "mode": "repulse" } }
+            "size": { "value": 2 },
+            "line_linked": { "enable": true, "distance": 150, "color": "#660000", "opacity": 0.3, "width": 1 },
+            "move": { "enable": true, "speed": 1.5 }
         }
     });
 
-    // 2.  
     function notify(msg) {
         const t = document.getElementById('toast');
         t.innerText = msg;
@@ -257,69 +225,32 @@
         setTimeout(() => { t.style.bottom = "-100px"; }, 3000);
     }
 
-    // 3.   
-    const maps = {
-        'a': '', 'b': '', 'c': '�', 'd': '', 'e': '',
-        'f': '�', 'g': '', 'h': '', 'i': '', 'j': ''
-    };
-
     function generateDeco() {
         const val = document.getElementById('decoInput').value;
         const res = document.getElementById('decoResult');
         const btn = document.getElementById('moreDeco');
         if(!val) { res.innerHTML = ""; btn.style.display="none"; return; }
         btn.style.display = "block";
-
-        for(let i=0; i<10; i++) {
-            let d = val.split('').map(c => {
-                let l = c.toLowerCase();
-                return maps[l] ? maps[l][Math.floor(Math.random()*maps[l].length)] : c;
-            }).join('');
-            
+        const syms = ["⚡", "👑", "〆", "々", "★", "『』", "【】"];
+        for(let i=0; i<5; i++) {
             const div = document.createElement('div');
             div.className = 'deco-item';
-            div.innerText = ` ${d} `;
-            div.onclick = () => {
-                navigator.clipboard.writeText(div.innerText);
-                notify("    ");
-            };
+            let s = syms[Math.floor(Math.random()*syms.length)];
+            div.innerText = s + " " + val + " " + s;
+            div.onclick = () => { navigator.clipboard.writeText(div.innerText); notify("تم نسخ الفخامة 👑"); };
             res.appendChild(div);
         }
     }
 
-    // 4.  IP
     function checkMyIP() {
         const lbl = document.getElementById('ipLabel');
-        lbl.innerText = "  ...";
-        fetch('https://api.ipify.org?format=json')
-            .then(r => r.json())
-            .then(d => { lbl.innerText = " : " + d.ip; notify("   "); });
+        lbl.innerText = "جاري الفحص..";
+        fetch('https://api.ipify.org?format=json').then(r => r.json()).then(d => { lbl.innerText = d.ip; notify("تم بنجاح"); });
     }
 
-    // 5. OCR
-    function runOCR() {
-        const f = document.getElementById('ocrInp').files[0];
-        const out = document.getElementById('ocrText');
-        if(!f) return notify("    ");
-        out.innerText = "   ...";
-        Tesseract.recognize(f, 'ara+eng').then(({data:{text}}) => {
-            out.innerText = text;
-            notify("     ");
-        });
-    }
-
-    function copyText(txt) {
-        navigator.clipboard.writeText(txt);
-        notify("   ");
-    }
-
-    // 6.  
     function shareSite() {
-        if (navigator.share) {
-            navigator.share({ title: ' ', url: window.location.href });
-        } else {
-            notify("    !");
-        }
+        if (navigator.share) { navigator.share({ title: 'ترسانة القائد', url: window.location.href }); }
+        else { notify("انسخ الرابط وانشره!"); }
     }
 </script>
 </body>
